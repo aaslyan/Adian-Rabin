@@ -1,5 +1,6 @@
 module
 
+public import Adian.Statement
 public import Mathlib.Computability.Primrec.List
 public import Mathlib.Computability.RE
 public import Mathlib.GroupTheory.FinitelyPresentedGroup
@@ -58,10 +59,6 @@ def wordOf (a : α) : List (α × Bool) := [(a, true)]
 
 /-- Single inverse generator word. -/
 def wordOfInv (a : α) : List (α × Bool) := [(a, false)]
-
-/-- Map generator indices in a raw word. -/
-def mapWord (f : α → β) (w : List (α × Bool)) : List (β × Bool) :=
-  w.map fun p => (f p.1, p.2)
 
 theorem freeGroup_mk_nil : (FreeGroup.mk ([] : List (α × Bool))) = 1 := rfl
 
@@ -132,32 +129,7 @@ theorem freeGroup_mk_mapWord (f : α → β) (w : List (α × Bool)) :
 
 end Words
 
-/-- A concrete finite group presentation: `numGens` generators indexed by `Fin numGens` and
-a finite list of relators (each a word in generators and their inverses). -/
-structure FinPres where
-  /-- Number of generators. -/
-  numGens : ℕ
-  /-- Finite list of defining relators. -/
-  relators : List (List (Fin numGens × Bool))
-  deriving DecidableEq
-
 namespace FinPres
-
-/-- The finite set of defining relators in `FreeGroup (Fin P.numGens)`. -/
-def relSet (P : FinPres) : Set (FreeGroup (Fin P.numGens)) :=
-  FreeGroup.mk '' {r | r ∈ P.relators}
-
-/-- The group presented by `P`. -/
-abbrev Group (P : FinPres) : Type :=
-  PresentedGroup P.relSet
-
-/-- The canonical generator image in `P.Group`. -/
-def ofGen {P : FinPres} (i : Fin P.numGens) : P.Group :=
-  PresentedGroup.of i
-
-/-- Evaluate a raw word in `P.Group`. -/
-def mkWord {P : FinPres} (w : List (Fin P.numGens × Bool)) : P.Group :=
-  PresentedGroup.mk P.relSet (FreeGroup.mk w)
 
 @[simp]
 theorem mkWord_nil {P : FinPres} : P.mkWord [] = 1 := rfl
@@ -371,105 +343,6 @@ theorem coprodEquiv_symm_inr_ofGen (P Q : FinPres) (j : Fin Q.numGens) :
     (coprodEquiv P Q).symm (Monoid.Coprod.inr (Q.ofGen j)) =
       (P.coprod Q).ofGen (Fin.natAdd P.numGens j) := by
   rw [MulEquiv.symm_apply_eq, coprodEquiv_ofGen_natAdd]
-
-/-! ### Primcodable structure on `FinPres` -/
-
-/-- Raw encoding of a finite presentation as `(numGens, relators)` with natural-number indices. -/
-def toRaw (P : FinPres) : ℕ × List (List (ℕ × Bool)) :=
-  (P.numGens, P.relators.map (mapWord Fin.val))
-
-/-- Validity predicate for a raw presentation: all generator indices are `< numGens`. -/
-def validRaw (p : ℕ × List (List (ℕ × Bool))) : Bool :=
-  p.2.all fun r => r.all fun l => decide (l.1 < p.1)
-
-theorem validRaw_iff {p : ℕ × List (List (ℕ × Bool))} :
-    validRaw p = true ↔ ∀ r ∈ p.2, ∀ l ∈ r, l.1 < p.1 := by
-  simp [validRaw, List.all_eq_true]
-
-theorem validRaw_toRaw (P : FinPres) : validRaw P.toRaw = true := by
-  rw [validRaw_iff]
-  intro r hr l hl
-  simp only [toRaw, List.mem_map, mapWord] at hr
-  rcases hr with ⟨r', _, rfl⟩
-  simp only [List.mem_map] at hl
-  rcases hl with ⟨⟨i, b⟩, _, rfl⟩
-  exact i.isLt
-
-/-- Construct a `FinPres` from a validated raw presentation. -/
-def ofValidRaw (p : { p : ℕ × List (List (ℕ × Bool)) // validRaw p = true }) : FinPres where
-  numGens := p.1.1
-  relators :=
-    p.1.2.attach.map fun ⟨r, hr⟩ =>
-      r.attach.map fun ⟨⟨k, b⟩, hl⟩ =>
-        (⟨k, validRaw_iff.mp p.2 r hr (k, b) hl⟩, b)
-
-/-- Equivalence between `FinPres` and the subtype of valid raw presentations. -/
-def equivValidRaw : FinPres ≃ { p : ℕ × List (List (ℕ × Bool)) // validRaw p = true } where
-  toFun P := ⟨P.toRaw, validRaw_toRaw P⟩
-  invFun := ofValidRaw
-  left_inv P := by
-    rcases P with ⟨n, rs⟩
-    simp only [ofValidRaw, toRaw]
-    congr 1
-    apply List.ext_getElem
-    · simp
-    · intro i h1 h2
-      simp only [List.getElem_map]
-      apply List.ext_getElem
-      · simp [mapWord]
-      · intro j hj1 hj2
-        simp [mapWord]
-  right_inv p := by
-    rcases p with ⟨⟨n, rs⟩, hp⟩
-    ext1
-    simp only [ofValidRaw, toRaw]
-    congr 1
-    apply List.ext_getElem
-    · simp
-    · intro i h1 h2
-      simp only [List.getElem_map]
-      apply List.ext_getElem
-      · simp [mapWord]
-      · intro j hj1 hj2
-        simp [mapWord]
-
-theorem primrec_validRaw : Primrec validRaw := by
-  have hinner : Primrec₂ (fun (n : ℕ) (r : List (ℕ × Bool)) =>
-      r.all fun l => decide (l.1 < n)) := by
-    have h := Primrec.list_foldr (α := ℕ × List (ℕ × Bool)) (β := ℕ × Bool) (σ := Bool)
-      Primrec.snd (Primrec.const true)
-      (Primrec.to₂ (Primrec.and.comp
-        (Primrec.nat_lt.decide.comp (Primrec.fst.comp (Primrec.fst.comp Primrec.snd))
-          (Primrec.fst.comp Primrec.fst))
-        (Primrec.snd.comp Primrec.snd)))
-    refine h.of_eq fun ⟨n, r⟩ => ?_
-    induction r with
-    | nil => rfl
-    | cons l r ih =>
-      simp [List.all_cons, ih]
-  have houter := Primrec.list_foldr (α := ℕ × List (List (ℕ × Bool))) (β := List (ℕ × Bool))
-    (σ := Bool) Primrec.snd (Primrec.const true)
-    (Primrec.to₂ (Primrec.and.comp
-      (hinner.comp (Primrec.fst.comp Primrec.fst) (Primrec.fst.comp Primrec.snd))
-      (Primrec.snd.comp Primrec.snd)))
-  refine houter.of_eq fun ⟨n, rs⟩ => ?_
-  simp only [validRaw]
-  induction rs with
-  | nil => rfl
-  | cons r rs ih =>
-    simp [List.all_cons, ih]
-
-theorem primrecPred_validRaw : PrimrecPred (fun p => validRaw p = true) :=
-  Primrec.eq.comp primrec_validRaw (Primrec.const true)
-
-@[instance_reducible]
-def validRawPrimcodable :
-    Primcodable { p : ℕ × List (List (ℕ × Bool)) // validRaw p = true } :=
-  Primcodable.subtype primrecPred_validRaw
-
-instance : Primcodable FinPres :=
-  letI := validRawPrimcodable
-  Primcodable.ofEquiv { p : ℕ × List (List (ℕ × Bool)) // validRaw p = true } equivValidRaw
 
 /-- A function into `FinPres` is primitive recursive iff its raw representation is. -/
 theorem primrec_iff {α : Type*} [Primcodable α] {f : α → FinPres} :

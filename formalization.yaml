@@ -1,0 +1,155 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The Adian–Rabin and Novikov–Boone theorems"
+  description: >-
+    A Lean 4 and Mathlib formalization of the Novikov–Boone theorem — some finite group
+    presentation has an undecidable word problem — and the Adian–Rabin theorem — no Markov
+    property of finitely presented groups is decidable from a finite presentation — together
+    with the classical instances: being trivial, finite, abelian, torsion-free, free, cyclic,
+    solvable, nilpotent, or having a decidable word problem are all undecidable properties of
+    finite presentations. Finite presentations are encoded primitively recursively as lists of
+    relator words over a finite set of generators, and decidability is Mathlib's
+    ComputablePred. The development starts from the undecidability of the halting problem in
+    Mathlib, passes through Turing machines on a blank tape and Aanderaa–Cohen modular machines,
+    builds a two-layer multi-letter HNN extension with a Britton's lemma and a free kernel
+    basis to obtain a finite presentation with undecidable word problem, and then carries out
+    Rabin's construction of a primitive recursive family of presentations that collapse to the
+    trivial group when a given word is trivial and otherwise contain a prescribed group.
+  authors:
+    - "Ara Aslyan"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Ara Aslyan"
+
+classification:
+  arxiv: ["math.GR", "math.LO"]
+  msc2020: ["20F10", "03D40", "20E06", "20F05"]
+
+sources:
+  - title: "Algorithmic unsolvability of problems of recognition of certain properties of groups"
+    authors:
+      - "S. I. Adian"
+    type: "article"
+    location: "Doklady Akademii Nauk SSSR 103 (1955), 533–535 (Russian)"
+    relationship: "formalizes"
+  - title: "Recursive unsolvability of group theoretic problems"
+    authors:
+      - "M. O. Rabin"
+    type: "article"
+    location: "Annals of Mathematics 67 (1958), 172–194"
+    relationship: "formalizes"
+    note: "Rabin's construction of the presentations that collapse or embed is the one formalized."
+  - title: "On the algorithmic unsolvability of the word problem in group theory"
+    authors:
+      - "P. S. Novikov"
+    type: "article"
+    location: "Trudy Matematicheskogo Instituta imeni V. A. Steklova 44 (1955) (Russian)"
+    relationship: "formalizes"
+  - title: "The word problem"
+    authors:
+      - "W. W. Boone"
+    type: "article"
+    location: "Annals of Mathematics 70 (1959), 207–265"
+    relationship: "formalizes"
+  - title: "Modular machines, the word problem for finitely presented groups and Collins' theorem"
+    authors:
+      - "S. Aanderaa"
+      - "D. E. Cohen"
+    type: "article"
+    location: "Word Problems II (Oxford, 1976), Studies in Logic and the Foundations of Mathematics 95, North-Holland, 1980, 1–16"
+    relationship: "adapts"
+    note: "The undecidable word problem is obtained through modular machines and HNN extensions in the style of Aanderaa and Cohen rather than through Novikov's or Boone's original constructions."
+  - title: "Combinatorial Group Theory"
+    authors:
+      - "R. C. Lyndon"
+      - "P. E. Schupp"
+    type: "book"
+    location: "Ergebnisse der Mathematik und ihrer Grenzgebiete 89, Springer-Verlag, 1977"
+    relationship: "background"
+    note: "HNN extensions, Britton's lemma, and the Adian–Rabin theorem."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Formalized in full: the Novikov–Boone theorem, the Adian–Rabin theorem for Markov
+    properties of finitely presented groups, and nine of its classical instances (trivial,
+    finite, abelian, torsion-free, free, cyclic, solvable, nilpotent, decidable word problem).
+    Decidability means Mathlib's ComputablePred over the stated primitive recursive encoding of
+    finite presentations. Not formalized: the Higman embedding theorem, Collins' theorem and
+    other degree-theoretic refinements, and undecidability of the isomorphism problem as a
+    separate statement.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: []
+      framework: "Google Antigravity"
+      tool_setup: >-
+        The Lean code was written by AI agents in Google Antigravity working directly in the repository (editing files and running lake build), under the author's direction. The specific model versions used were not recorded.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine, with cloud-hosted models"
+      prompting_notes: "not recorded"
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Used for the Palomar packaging only: the agent moved the definitions used by the statements into Adian/Statement.lean (rewriting two proofs there so that the verbatim copy in Challenge.lean elaborates identically), added the Palomar statement files and this metadata, and ran the Comparator check, under the author's
+        direction.
+      cost:
+        wall_time: "a few hours"
+        spend_usd: "not tracked"
+        hardware: "Linux workstation for builds and Comparator, with a cloud-hosted model"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: >-
+    The author chose the results and the route (halting problem, modular machines, HNN extensions, Rabin's construction), guided the agent through the development. The agent wrote the Lean proofs. Correctness of the proofs rests on the Lean kernel and Comparator, not on review.
+
+fidelity:
+  divergences: >-
+    A group property is a predicate on groups in Type (GroupProp), and a Markov property is
+    stated as: isomorphism invariant, satisfied by some finitely presented group, and some
+    finitely presented group embeds into no finitely presented group satisfying it. Words are
+    lists of (generator, sign) pairs, and decidability is relative to the stated encoding of
+    presentations as (number of generators, relators with natural-number indices). The
+    undecidable word problem is obtained by the Aanderaa–Cohen modular-machine route. No other
+    divergences known.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    The definitions and statements in Challenge.lean were compared during preparation with Adian (1955), Rabin
+    (1958), Novikov (1955), Boone (1959) and Lyndon–Schupp (1977). The definitions are the
+    development's own (Adian/Statement.lean), copied verbatim, and Comparator confirms they are
+    identical, that all eleven statements are proved, and that only propext, Quot.sound and
+    Classical.choice are used.
+
+alignment:
+  namespace: "Adian"
+  statements:
+    - source: "Novikov (1955); Boone (1959)"
+      lean: "Adian.novikov_boone"
+      module: "Challenge"
+      status: "proved"
+      note: "Some finite presentation has an undecidable word problem."
+    - source: "Adian (1955); Rabin (1958)"
+      lean: "Adian.adian_rabin"
+      module: "Challenge"
+      status: "proved"
+      note: "No Markov property of finitely presented groups is decidable from a finite presentation."
+    - source: "Adian (1955); Rabin (1958), classical instances"
+      lean: "Adian.undecidable_trivial"
+      module: "Challenge"
+      status: "proved"
+      note: "Also undecidable_finite, undecidable_abelian, undecidable_torsionFree, undecidable_free, undecidable_cyclic, undecidable_solvable, undecidable_nilpotent and undecidable_decidableWordProblem, each a Markov property."
+
+acknowledgements: "Built on Mathlib, in particular its computability, presented-group, free-product and finitely-presented-group libraries."

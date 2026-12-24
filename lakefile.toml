@@ -1,7 +1,7 @@
 name = "adian"
 version = "0.1.0"
 keywords = ["math"]
-defaultTargets = ["Adian"]
+defaultTargets = ["Adian", "Challenge", "Solution"]
 
 [leanOptions]
 pp.unicode.fun = true
@@ -14,3 +14,11 @@ rev = "v4.36.0"
 
 [[lean_lib]]
 name = "Adian"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

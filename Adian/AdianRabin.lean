@@ -43,24 +43,6 @@ namespace Adian
 
 /-! ### Part 1: Markov Properties and the Adian–Rabin Theorem -/
 
-/-- A property of groups (living in `Type`). -/
-abbrev GroupProp : Type 1 := ∀ (G : Type) [Group G], Prop
-
-/-- A group property is abstract if it is invariant under group isomorphism. -/
-def GroupProp.IsAbstract (P : GroupProp) : Prop :=
-  ∀ {G H : Type} [Group G] [Group H], (G ≃* H) → (P G ↔ P H)
-
-/-- A **Markov property** of finitely presented groups:
-1. It is invariant under group isomorphism (`abstract`).
-2. Some finitely presented group satisfies `P` (`exists_pos`).
-3. Some finitely presented group `Π₂.Group` cannot embed into any finitely presented group
-   satisfying `P` (`exists_neg`). -/
-structure IsMarkovProperty (P : GroupProp) : Prop where
-  abstract : P.IsAbstract
-  exists_pos : ∃ F₁ : FinPres, P F₁.Group
-  exists_neg : ∃ F₂ : FinPres,
-    ∀ (G : Type) [Group G], Group.IsFinitelyPresented G →
-      (∃ f : F₂.Group →* G, Function.Injective f) → ¬ P G
 
 private noncomputable def coprodSubsingletonLeftEquiv (A B : Type*) [Group A] [Group B]
     [Subsingleton A] : Coprod A B ≃* B := by
@@ -506,10 +488,6 @@ theorem computablePred_wordProblem_of_injective {F₁ F₂ : FinPres}
     exact ⟨fun h => by rw [h, map_one], fun h => hf (h.trans (map_one f).symm)⟩
   exact computablePred_of_reduction hsubst_prim.to_comp hiff h₂
 
-/-- Abstract property of having a decidable word problem (for a finitely presented group). -/
-def HasDecidableWordProblem (G : Type) [Group G] : Prop :=
-  ∃ F : FinPres, Nonempty (G ≃* F.Group) ∧
-    ComputablePred (fun w : List (Fin F.numGens × Bool) => F.mkWord w = 1)
 
 /-- For any finite presentation `F`, `HasDecidableWordProblem F.Group` is equivalent to
 decidability of the word problem in the presentation `F` itself. -/

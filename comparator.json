@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Adian.novikov_boone",
+    "Adian.adian_rabin",
+    "Adian.undecidable_trivial",
+    "Adian.undecidable_finite",
+    "Adian.undecidable_abelian",
+    "Adian.undecidable_torsionFree",
+    "Adian.undecidable_free",
+    "Adian.undecidable_cyclic",
+    "Adian.undecidable_solvable",
+    "Adian.undecidable_nilpotent",
+    "Adian.undecidable_decidableWordProblem"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

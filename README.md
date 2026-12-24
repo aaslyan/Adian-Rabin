@@ -50,6 +50,18 @@ Given a finite group presentation `F : FinPres`, each of the following propertie
 
 ---
 
+## Palomar statement files
+
+`Challenge.lean` contains the definitions the statements are made of — `FinPres`, its
+`Primcodable` encoding, `GroupProp`, `IsMarkovProperty`, `HasDecidableWordProblem` — copied
+verbatim from [`Adian/Statement.lean`](Adian/Statement.lean), followed by the eleven main
+statements. `Solution.lean` imports the development, which proves them under the same names.
+To check the pair the way the Palomar registry does (Linux, with `bwrap`):
+
+```bash
+./scripts/verify-comparator.sh
+```
+
 ## Proof Architecture
 
 ```text
