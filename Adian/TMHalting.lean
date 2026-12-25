@@ -20,7 +20,8 @@ of fixed length `k`, which our `2*k + 1`-state eraser clears to `default : Turin
 
 The main export `exists_undecidable_blank_tm0` provides a finite-state binary `TM0` machine with
 unique halting state `qHalt` and a primitive recursive input encoding `inputBits : ℕ → List Bool`
-whose blank-tape halting predicate is undecidable.
+such that it is undecidable whether the machine, started with `inputBits n` on its tape, reaches
+`qHalt` with a blank tape.
 -/
 
 @[expose] public section
@@ -595,8 +596,9 @@ private theorem not_computablePred_diagFn_dom :
 
 set_option backward.isDefEq.respectTransparency false in
 /-- Main theorem: there exists a finite-state binary `TM0` machine with a unique halting state
-`qHalt` and a primitive recursive input encoding `inputBits : ℕ → List Bool` whose blank-tape
-halting problem is undecidable. -/
+`qHalt` and a primitive recursive input encoding `inputBits : ℕ → List Bool` such that it is
+undecidable whether the machine, started with `inputBits n` on its tape, reaches `qHalt` with a
+blank tape. -/
 theorem exists_undecidable_blank_tm0 :
     ∃ (Q : ℕ) (_ : NeZero Q) (M : @TM0.Machine Bool (Fin Q) ⟨⟨0, NeZero.pos Q⟩⟩)
       (qHalt : Fin Q) (inputBits : ℕ → List Bool),

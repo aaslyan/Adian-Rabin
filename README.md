@@ -54,8 +54,10 @@ Given a finite group presentation `F : FinPres`, each of the following propertie
 
 `Challenge.lean` contains the definitions the statements are made of — `FinPres`, its
 `Primcodable` encoding, `GroupProp`, `IsMarkovProperty`, `HasDecidableWordProblem` — copied
-verbatim from [`Adian/Statement.lean`](Adian/Statement.lean), followed by the eleven main
+verbatim from [`Adian/Statement.lean`](Adian/Statement.lean) (a source comparison: every
+declaration of that file appears unchanged in `Challenge.lean`), followed by the eleven main
 statements. `Solution.lean` imports the development, which proves them under the same names.
+The mechanical result is Comparator's check of the eleven selected theorems.
 To check the pair the way the Palomar registry does (Linux, with `bwrap`):
 
 ```bash
@@ -68,10 +70,13 @@ To check the pair the way the Palomar registry does (Linux, with `bwrap`):
 ComputablePred.halting_problem 0  (Mathlib)
         │
         ▼   Adian/TMHalting.lean
-Binary TM0 halting on a blank tape (exists_undecidable_blank_tm0)
+One fixed binary TM0, started with inputBits n on its tape (inputBits primitive recursive):
+whether it reaches the halting state qHalt with a blank tape is undecidable
+(exists_undecidable_blank_tm0)
         │
         ▼   Adian/ModularMachine.lean
-Deterministic modular machine M on ℤ × ℤ halting at (0, 0) (exists_undecidable_modularMachine)
+Deterministic modular machine M on ℤ × ℤ, started at encodeInit n (the encoding of that loaded
+initial configuration): whether it reaches (0, 0) is undecidable (exists_undecidable_modularMachine)
         │
         ▼   Adian/NovikovBoone.lean  +  Adian/MultiHNN.lean  +  Adian/FreeProductLemmas.lean
 Aanderaa–Cohen 2-layer HNN group ModGroup M ≃* (modPres M).Group
@@ -108,7 +113,7 @@ Adian.adian_rabin  &  9 concrete corollaries
 | [`Adian/MultiHNN.lean`](Adian/MultiHNN.lean) | Amalgamated free product embedding target `AmalgamTarget` and iterated `MultiHNN` with Multi-Letter Britton's Lemma (`exists_pinch_of_mem_of_range`) |
 | [`Adian/FreeProductLemmas.lean`](Adian/FreeProductLemmas.lean) | Free-group retracts, `ModBase = ℤ² ∗ ℤ` with free kernel basis `kerProjBasis`, affine Baumslag–Solitar model `AffQ`, commutator infinite order, Rabin's free subgroups `rabinP`/`rabinQ`, and rank-2 free pairs in HNN extensions |
 | [`Adian/TMHalting.lean`](Adian/TMHalting.lean) | Compiles `ComputablePred.halting_problem 0` through Mathlib's `Partrec → TM2 → TM1 → TM0` stack and wraps it into a binary `TM0` that erases its tape before halting |
-| [`Adian/ModularMachine.lean`](Adian/ModularMachine.lean) | Deterministic modular machines on `ℤ × ℤ` and exact simulation of blank-halting binary `TM0` |
+| [`Adian/ModularMachine.lean`](Adian/ModularMachine.lean) | Deterministic modular machines on `ℤ × ℤ` and exact simulation of a binary `TM0` started on an encoded input, halting with a blank tape |
 | [`Adian/NovikovBoone.lean`](Adian/NovikovBoone.lean) | Aanderaa–Cohen modular machine group, presentation isomorphism, word problem characterization, and `novikov_boone` |
 | [`Adian/Rabin.lean`](Adian/Rabin.lean) | Rabin's `rabinPres`, primitive recursiveness (`primrec_rabinPres`), collapse (`rabinPres_subsingleton_of_eq_one`), and embedding (`rabinIncl_injective_of_ne_one`) |
 | [`Adian/AdianRabin.lean`](Adian/AdianRabin.lean) | `IsMarkovProperty`, `adian_rabin_of_undecidable_word_problem`, `adian_rabin`, and 9 undecidability corollaries |

@@ -12,7 +12,10 @@ project:
     finite presentations. Finite presentations are encoded primitively recursively as lists of
     relator words over a finite set of generators, and decidability is Mathlib's
     ComputablePred. The development starts from the undecidability of the halting problem in
-    Mathlib, passes through Turing machines on a blank tape and Aanderaa–Cohen modular machines,
+    Mathlib, passes through one fixed binary Turing machine that starts with a primitive recursive
+    encoding inputBits n of the input on its tape, for which it is undecidable whether it reaches the
+    designated halting state with a blank tape, then through Aanderaa–Cohen modular machines started
+    at the encoding of that loaded initial configuration,
     builds a two-layer multi-letter HNN extension with a Britton's lemma and a free kernel
     basis to obtain a finite presentation with undecidable word problem, and then carries out
     Rabin's construction of a primitive recursive family of presentations that collapse to the
@@ -129,9 +132,10 @@ review:
   notes: >-
     The definitions and statements in Challenge.lean were compared during preparation with Adian (1955), Rabin
     (1958), Novikov (1955), Boone (1959) and Lyndon–Schupp (1977). The definitions are the
-    development's own (Adian/Statement.lean), copied verbatim, and Comparator confirms they are
-    identical, that all eleven statements are proved, and that only propext, Quot.sound and
-    Classical.choice are used.
+    development's own (Adian/Statement.lean), copied verbatim; that the copy is exact is a source
+    comparison (every declaration of Adian/Statement.lean appears unchanged in Challenge.lean).
+    The mechanical result is Comparator's check that the eleven selected theorems are proved
+    and use only propext, Quot.sound and Classical.choice.
 
 alignment:
   namespace: "Adian"

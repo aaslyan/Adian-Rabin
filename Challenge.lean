@@ -29,8 +29,8 @@ index `< numGens`, `validRaw`) form a primitive recursive subtype of
 presented groups if it is invariant under isomorphism, some finitely presented group has it,
 and some finitely presented group embeds in no finitely presented group that has it.
 
-The definitions below are copied verbatim from `Adian/FinPres.lean` and `Adian/AdianRabin.lean`;
-Comparator checks that they are identical to the development's.
+The definitions below are copied verbatim from `Adian/Statement.lean` (a source comparison).
+Comparator checks the eleven theorems below against the development.
 
 * `novikov_boone` — some finite presentation has an undecidable word problem.
 * `adian_rabin` — no Markov property of finitely presented groups is decidable from a finite
